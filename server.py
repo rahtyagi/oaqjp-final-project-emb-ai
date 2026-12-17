@@ -7,6 +7,11 @@ app = Flask("Emotion Detection")
 def emotion_detection():
     text_to_analyze=request.args.get('textToAnalyze')
     response=emotion_detector(text_to_analyze)
+    dominant_emotion=response['dominant_emotion']
+
+    if dominant_emotion is None:
+        return 'Invalid text! Please try again!'
+
     return response
 
 @app.route("/")
@@ -14,7 +19,7 @@ def render_index_page():
     return  render_template('index.html')  
 
 if __name__ == "__main__":
-    app.run(debug=True)    
+    app.run(host="0.0.0.0", port=5000,debug=True)    
 
 
 

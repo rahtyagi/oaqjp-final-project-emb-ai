@@ -6,7 +6,12 @@ def emotion_detector(text_to_analyse):  # Define a function named emotion_detect
     myobj = { "raw_document": { "text": text_to_analyse } }  # Create a dictionary with the text detect emotion
     header ={"grpc-metadata-mm-model-id": "emotion_aggregated-workflow_lang_en_stock"}  # Set the headers required for the API request
     response = requests.post(url, json = myobj, headers=header)  # Send a POST request to the API with the text and headers
-    return formate_response(response.text)  # Return the response text from the API
+    print(response.status_code)
+    if response.status_code == 400:
+        return {'anger':None,'disgust':None,'fear':None,'joy':None,'sadness':None,'dominant_emotion':None}
+
+        return formate_response(response.text)  # Return the response text from the API
+   
         
 def formate_response(data):
     formatedResponse=json.loads(data)
